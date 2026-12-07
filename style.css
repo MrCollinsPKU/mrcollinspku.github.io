@@ -3,6 +3,31 @@
     --main-lighter: rgb(78, 126, 129);
 }
 
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 2000;
+    padding: 8px 12px;
+    background: white;
+    border: 2px solid var(--main-color);
+    border-radius: 4px;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+:focus-visible {
+    outline: 3px solid #b57b00;
+    outline-offset: 3px;
+}
+
+main:focus {
+    outline: none;
+}
+
 /* =================================
    页面整体（Global page style）
    ================================= */
@@ -41,10 +66,10 @@ body::before {
    ================================= */
 
 .main-container {
-    max-width: 700px;
-    margin:0 auto;
-    margin-top:40px;
-    margin-bottom: 40px;
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-width: 820px;
+    margin: 40px auto;
 
     background: white;
     padding: 20px 60px;
@@ -56,10 +81,6 @@ body::before {
     display: flex;
     align-items:center;
     gap: 12px;
-}
-
-.placeholder{
-    display: contents;
 }
 
 /* =================================
@@ -106,7 +127,7 @@ p {
 
     line-height: 1.85;
     padding: 0 20px;
-    margin: 0.8em, 0;
+    margin: 0.8em 0;
     text-indent:2em;
 }    
 
@@ -128,6 +149,7 @@ footer {
 
 .menu{
     display: flex;
+    flex-wrap: wrap;
     gap: 15px;
     margin-top: 20px;
     margin-bottom: 12px;
@@ -173,9 +195,10 @@ footer {
 .img_showcase{
     display: block;
     margin: 28px auto 10px auto;
-    
+
     width:50%;
     max-width:560px;
+    height:auto;
     text-align: center;
 
     border-radius:10px;
@@ -227,6 +250,7 @@ a:hover {
 
 .resource-title {
     font-weight: bold;
+    overflow-wrap: anywhere;
 }
 
 .resource-meta {
@@ -269,6 +293,22 @@ header{
     margin-top: 6px;
     margin-bottom: 0px;
     transition: opacity 0.25s ease, padding 0.25s ease;
+}
+
+.page-title .page-title-parent {
+    display: inline-block;
+    color: var(--main-lighter);
+}
+
+.page-title > span:last-child {
+    display: inline-block;
+}
+
+.page-title-separator {
+    display: inline-block;
+    margin: 0 8px;
+    color: #8aa3a4;
+    font-weight: 400;
 }
 
 .id {
@@ -317,4 +357,262 @@ header.compact .menu{
 header.compact .page-title{
     font-size: 16px;
     margin-top: 2px;
+}
+
+/* =================================
+   分类目录（Directories）
+   ================================= */
+
+.directory-list {
+    display: grid;
+    gap: 0;
+    margin: 24px 20px 8px;
+    border-top: 2px solid var(--main-lighter);
+}
+
+.directory-item {
+    box-sizing: border-box;
+    min-width: 0;
+    border-bottom: 1px solid #cbd5d2;
+    color: #263638;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.directory-item:hover {
+    background: #f3f6f5;
+    text-decoration: none;
+}
+
+.directory-title {
+    display: block;
+    min-width: 0;
+    color: #263638;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    transition: color 0.2s ease;
+}
+
+.directory-item:hover .directory-title {
+    color: var(--main-color);
+}
+
+.category-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 18px;
+    align-items: center;
+    gap: 20px;
+    padding: 17px 0;
+}
+
+.directory-count {
+    color: #738081;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.directory-heading {
+    min-width: 0;
+}
+
+.directory-description {
+    display: block;
+    margin-top: 4px;
+    color: var(--main-color);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.directory-date {
+    display: block;
+    margin-top: 4px;
+    padding-left: 2px;
+    color: var(--main-color);
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.directory-arrow {
+    color: var(--main-lighter);
+    font-size: 18px;
+    transform: translateX(-8px);
+}
+
+.artwork-entry {
+    display: grid;
+    grid-template-columns: 144px minmax(0, 1fr) 18px;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 0;
+}
+
+.artwork-entry img {
+    display: block;
+    width: 144px;
+    height: 96px;
+    margin: 0;
+    background: white;
+    object-fit: contain;
+    transition: background-color 0.2s ease;
+}
+
+.artwork-entry:hover img {
+    background: #f3f6f5;
+}
+
+/* =================================
+   窄屏适配（Responsive layout）
+   ================================= */
+
+@media (max-width: 640px) {
+    body::before {
+        background-size: 96px 96px;
+    }
+
+    .main-container {
+        width: calc(100% - 24px);
+        margin: 20px auto;
+        padding: 20px 24px;
+        border-radius: 10px;
+    }
+
+    header {
+        position: static;
+    }
+
+    .title-bar {
+        gap: 10px;
+    }
+
+    .title_logo {
+        width: 34px;
+    }
+
+    .site-title {
+        font-size: clamp(20px, 6vw, 26px);
+        overflow-wrap: anywhere;
+    }
+
+    .id {
+        margin-top: 6px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .page-title {
+        margin-top: 16px;
+        font-size: 24px;
+    }
+
+    .menu {
+        gap: 8px;
+        margin-top: 16px;
+        margin-bottom: 8px;
+    }
+
+    .menu a {
+        margin: 0;
+        padding: 6px 9px;
+        font-size: 14px;
+    }
+
+    h3 {
+        margin-top: 28px;
+        padding: 0 4px 6px;
+        font-size: 20px;
+        text-indent: 0;
+    }
+
+    p {
+        padding: 0 4px;
+    }
+
+    .img_showcase {
+        width: 100%;
+    }
+
+    .resource {
+        flex-direction: column;
+        gap: 2px;
+        margin-bottom: 16px;
+        padding: 0 4px;
+    }
+
+    .resource-meta {
+        margin-left: 0;
+        font-size: 14px;
+    }
+
+    .directory-list {
+        margin: 20px 4px 0;
+    }
+
+    .category-entry {
+        gap: 14px;
+        padding: 16px 0;
+    }
+
+    .artwork-entry {
+        grid-template-columns: 120px minmax(0, 1fr) 16px;
+        gap: 16px;
+        padding: 16px 0;
+    }
+
+    .artwork-entry img {
+        width: 120px;
+        height: 80px;
+    }
+
+    .directory-title {
+        font-size: 21px;
+    }
+
+    .directory-count {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 520px) {
+    .artwork-entry {
+        grid-template-columns: 104px minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .artwork-entry img {
+        width: 104px;
+        height: 70px;
+    }
+
+    .artwork-entry .directory-arrow {
+        display: none;
+    }
+
+    .artwork-entry .directory-title {
+        font-size: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu a,
+    .directory-item,
+    .directory-title,
+    .artwork-entry img,
+    header,
+    .header-top,
+    .site-title,
+    .id,
+    .page-title,
+    .img_showcase {
+        transition: none;
+    }
+
+    .img_showcase:hover {
+        transform: none;
+    }
 }

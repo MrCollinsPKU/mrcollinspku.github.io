@@ -2,27 +2,26 @@
 <html lang="zh-CN">
     <head>
         <meta charset="UTF-8">
-        <meta name="page-title" content="{{PAGE_TITLE}}">
-        <title>Mr. Collins' Homepage</title>
-        <link rel="stylesheet" href="style.css">
-        <link rel="icon" type="image/png" href="./images/favicon.png">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{{PAGE_TITLE}} · Mr. Collins' Homepage</title>
+        <link rel="stylesheet" href="{{BASE_PATH}}style.css?v=20261207-image-hover">
+        <link rel="icon" type="image/png" href="{{BASE_PATH}}images/favicon.png">
     </head>
 
     <body>
+        <a class="skip-link" href="#main-content">跳到正文</a>
+
         <div class="main-container">
-            
-            <!-- HEADER -->
-            <div id="header-placeholder" class="placeholder"></div>
-            <div id="scroll-trigger"></div>
+            {{HEADER}}
+            <div id="scroll-trigger" aria-hidden="true"></div>
 
-            {{CONTENT}}
-            
-            <!-- FOOTER -->
-            <div id="footer-placeholder" class="placeholder"></div>
+            <main id="main-content" class="page-content" tabindex="-1">
+                {{CONTENT}}
+            </main>
 
+            {{FOOTER}}
         </div>
 
-        <script src="scripts.js"></script>
-
+        <script src="{{BASE_PATH}}scripts.js"></script>
     </body>
 </html>
