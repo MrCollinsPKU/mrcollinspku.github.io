@@ -82,7 +82,11 @@ for (const page of pages) {
     const activeId = ancestors.length ? ancestors[0].id : id;
     const navigation = topLevelPages.map(item => {
         const active = item.id === activeId ? ' class="active" aria-current="page"' : '';
-        return `<a href="${base}${item.id}.html"${active}>${item.title.replace(' | ', ' ')}</a>`;
+        const [label, englishLabel] = item.title.split(' | ');
+        const navigationLabel = englishLabel
+            ? `${label}<span class="nav-label-en"> ${englishLabel}</span>`
+            : label;
+        return `<a href="${base}${item.id}.html"${active}>${navigationLabel}</a>`;
     }).join('\n            ');
     const titleSeparator = '<span class="page-title-separator" aria-hidden="true">/</span>';
     const pageHeading = ancestors.length ? `

@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>主页 | Home · Mr. Collins' Homepage</title>
-        <link rel="stylesheet" href="./style.css?v=20261207-image-hover">
+        <link rel="stylesheet" href="./style.css?v=20261208-category-indent">
         <link rel="icon" type="image/png" href="./images/favicon.png">
     </head>
 
@@ -21,22 +21,41 @@
         <div class="id">Welcome to Mr. Collins LZC's homepage.</div>
 
         <nav class="menu" aria-label="主导航">
-            <a href="./home.html" class="active" aria-current="page">主页 Home</a>
-            <a href="./gallery.html">画廊 Gallery</a>
-            <a href="./music.html">音乐 Music</a>
-            <a href="./resources.html">资源 Resources</a>
+            <a href="./home.html" class="active" aria-current="page">主页<span class="nav-label-en"> Home</span></a>
+            <a href="./gallery.html">画廊<span class="nav-label-en"> Gallery</span></a>
+            <a href="./music.html">音乐<span class="nav-label-en"> Music</span></a>
+            <a href="./resources.html">资源<span class="nav-label-en"> Resources</span></a>
         </nav>
     </div>
 
     <h2 class="page-title">主页 | Home</h2>
 </header>
-            <div id="scroll-trigger" aria-hidden="true"></div>
 
             <main id="main-content" class="page-content" tabindex="-1">
                 <h3>关于本站</h3>
     <p>你好！</p>
     <p>这是我的个人网站，2026年3月开始施工，部署于 <a href="https://pages.github.com/">GitHub Pages</a>。我计划在这里展示我的个人作品，发表乐评。这里就像一个档案馆，展示我生活中的点滴创造，也记录水波相及的故事。</p>
     <p>网站是完全静态的，且只针对电脑端进行了设计排版。我的能力与资源实在有限。</p>
+
+    <div class="directory-list">
+    <a class="directory-item category-entry" href="./gallery.html">
+        <span class="directory-title" data-page="gallery">画廊</span>
+        <span class="directory-count"></span>
+        <span class="directory-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="directory-item category-entry" href="./music.html">
+        <span class="directory-title" data-page="music">音乐</span>
+        <span class="directory-count"></span>
+        <span class="directory-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="directory-item category-entry" href="./resources.html">
+        <span class="directory-title" data-page="resources">资源</span>
+        <span class="directory-count"></span>
+        <span class="directory-arrow" aria-hidden="true">→</span>
+    </a>
+    </div>
 
 <h3>关于站主</h3>
     <p>P 大大二学生，常为院学生会宣传部搞点设计，热爱 Blues, Rock, Jazz 音乐。</p>
@@ -60,6 +79,6 @@ Last updated: <span id="last-updated"></span>
 </footer>
         </div>
 
-        <script src="./scripts.js"></script>
+        <script src="./scripts.js?v=20261208-header-80"></script>
     </body>
 </html>

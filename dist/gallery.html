@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>画廊 | Gallery · Mr. Collins' Homepage</title>
-        <link rel="stylesheet" href="./style.css?v=20261207-image-hover">
+        <link rel="stylesheet" href="./style.css?v=20261208-category-indent">
         <link rel="icon" type="image/png" href="./images/favicon.png">
     </head>
 
@@ -21,19 +21,18 @@
         <div class="id">Welcome to Mr. Collins LZC's homepage.</div>
 
         <nav class="menu" aria-label="主导航">
-            <a href="./home.html">主页 Home</a>
-            <a href="./gallery.html" class="active" aria-current="page">画廊 Gallery</a>
-            <a href="./music.html">音乐 Music</a>
-            <a href="./resources.html">资源 Resources</a>
+            <a href="./home.html">主页<span class="nav-label-en"> Home</span></a>
+            <a href="./gallery.html" class="active" aria-current="page">画廊<span class="nav-label-en"> Gallery</span></a>
+            <a href="./music.html">音乐<span class="nav-label-en"> Music</span></a>
+            <a href="./resources.html">资源<span class="nav-label-en"> Resources</span></a>
         </nav>
     </div>
 
     <h2 class="page-title">画廊 | Gallery</h2>
 </header>
-            <div id="scroll-trigger" aria-hidden="true"></div>
 
             <main id="main-content" class="page-content" tabindex="-1">
-                <p>这里是我的一些小作品。它们大多是我在工学院学生会宣传部接到的创作任务，因此工学院吉祥物“工小成”经常出现。它是一只没有性别的机器人。</p>
+                <p>这里是我的一些精选作品。它们大多是我在工学院学生会宣传部接到的创作任务，因此工学院吉祥物“工小成”经常出现。它是一只没有性别的机器人。</p>
 
 <div class="directory-list artwork-directory">
     <a class="directory-item artwork-entry" href="./gallery/gxc-guitarist.html">
@@ -47,7 +46,7 @@
     </a>
 
     <a class="directory-item artwork-entry" href="./gallery/coe-flyer.html">
-        <img src="./images/coe_flyer.webp" alt="2026年工学文化节传单" width="1200" height="1035" loading="lazy" decoding="async">
+        <img src="./images/coe-flyer_rendering.webp" alt="2026年工学文化节传单效果图" width="1200" height="1035" loading="lazy" decoding="async">
         <span class="directory-heading">
             <span class="directory-title" data-page="gallery/coe-flyer">2026工学文化节传单</span>
             <span class="directory-description">耗费油墨最多的一次</span>
@@ -56,8 +55,18 @@
         <span class="directory-arrow" aria-hidden="true">→</span>
     </a>
 
+    <a class="directory-item artwork-entry" href="./gallery/ode-competition_logo.html">
+        <img src="./images/ode-competition_logo.webp" alt="常微分方程大赛Logo" width="1200" height="1035" loading="lazy" decoding="async">
+        <span class="directory-heading">
+            <span class="directory-title" data-page="gallery/ode-competition_logo">2026常微分方程大赛Logo</span>
+            <span class="directory-description">矢量绘图初尝试</span>
+            <time class="directory-date" datetime="2026-12">2026.12</time>
+        </span>
+        <span class="directory-arrow" aria-hidden="true">→</span>
+    </a>
+
     <a class="directory-item artwork-entry" href="./gallery/puzzle-magnets.html">
-        <img src="./images/placeholder-800x450.webp" alt="placeholder" width="1200" height="834" loading="lazy" decoding="async">
+        <img src="./images/puzzle-magnet-logo.webp" alt="拼图冰箱贴计划logo" width="1200" height="834" loading="lazy" decoding="async">
         <span class="directory-heading">
             <span class="directory-title" data-page="gallery/puzzle-magnets">拼图冰箱贴计划</span>
             <span class="directory-description">持续更新的长期收集品</span>
@@ -75,6 +84,6 @@ Last updated: <span id="last-updated"></span>
 </footer>
         </div>
 
-        <script src="./scripts.js"></script>
+        <script src="./scripts.js?v=20261208-header-80"></script>
     </body>
 </html>

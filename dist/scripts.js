@@ -1,24 +1,32 @@
-/* 桌面端滚动时收缩页眉；移动端使用静态页眉。 */
+/* 滚动时收缩页眉。 */
 const header = document.getElementById('site-header');
-const trigger = document.getElementById('scroll-trigger');
-const desktopHeader = window.matchMedia('(min-width: 641px)');
-let triggerVisible = true;
+const main = document.getElementById('main-content');
 
-function updateHeader() {
-    header.classList.toggle('compact', desktopHeader.matches && !triggerVisible);
+/* 用等量正文 padding 补回页眉减少的高度，保持文档高度与正文位置不变。 */
+function compactPadding() {
+    header.classList.remove('compact');
+    const expandedHeight = header.offsetHeight;
+    header.classList.add('compact');
+    main.style.paddingTop = (expandedHeight - header.offsetHeight) + 'px';
 }
 
-if (header && trigger && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-        ([entry]) => {
-            triggerVisible = entry.isIntersecting;
-            updateHeader();
-        },
-        { rootMargin: '-150px 0px 0px 0px' }
-    );
+function updateHeader() {
+    const compact = window.scrollY > 80;
+    if (compact === header.classList.contains('compact')) return;
+    if (compact) {
+        compactPadding();
+    } else {
+        header.classList.remove('compact');
+        main.style.paddingTop = '';
+    }
+}
 
-    observer.observe(trigger);
-    desktopHeader.addEventListener('change', updateHeader);
+if (header && main) {
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    window.addEventListener('resize', () => {
+        if (header.classList.contains('compact')) compactPadding();
+    });
 }
 
 /* 自动追踪更新日期。 */

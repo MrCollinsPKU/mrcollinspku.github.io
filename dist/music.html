@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>音乐 | Music · Mr. Collins' Homepage</title>
-        <link rel="stylesheet" href="./style.css?v=20261207-image-hover">
+        <link rel="stylesheet" href="./style.css?v=20261208-category-indent">
         <link rel="icon" type="image/png" href="./images/favicon.png">
     </head>
 
@@ -21,16 +21,15 @@
         <div class="id">Welcome to Mr. Collins LZC's homepage.</div>
 
         <nav class="menu" aria-label="主导航">
-            <a href="./home.html">主页 Home</a>
-            <a href="./gallery.html">画廊 Gallery</a>
-            <a href="./music.html" class="active" aria-current="page">音乐 Music</a>
-            <a href="./resources.html">资源 Resources</a>
+            <a href="./home.html">主页<span class="nav-label-en"> Home</span></a>
+            <a href="./gallery.html">画廊<span class="nav-label-en"> Gallery</span></a>
+            <a href="./music.html" class="active" aria-current="page">音乐<span class="nav-label-en"> Music</span></a>
+            <a href="./resources.html">资源<span class="nav-label-en"> Resources</span></a>
         </nav>
     </div>
 
     <h2 class="page-title">音乐 | Music</h2>
 </header>
-            <div id="scroll-trigger" aria-hidden="true"></div>
 
             <main id="main-content" class="page-content" tabindex="-1">
                 <p>一些音乐。</p>
@@ -41,17 +40,17 @@
         <span class="directory-count"></span>
         <span class="directory-arrow" aria-hidden="true">→</span>
     </a>
-    
+</div>
+
+<div class="directory-list artwork-directory">
     <a class="directory-item artwork-entry" href="./music/electric-guitar-class.html">
-        <img src="./images/coe_flyer.webp" alt="2026年工学文化节传单" width="1200" height="1035" loading="lazy" decoding="async">
+        <img src="./images/placeholder.webp" alt="placeholder" width="1200" height="1035" loading="lazy" decoding="async">
         <span class="directory-heading">
             <span class="directory-title" data-page="music/electric-guitar-class">电吉他教学班</span>
             <span class="directory-description">吉他协会电吉他教学班资料</span>
             <time class="directory-date" datetime="2026-03">2026.10</time>
         </span>
-    </a>
-
-    
+    </a>   
 </div>
             </main>
 
@@ -61,6 +60,6 @@ Last updated: <span id="last-updated"></span>
 </footer>
         </div>
 
-        <script src="./scripts.js"></script>
+        <script src="./scripts.js?v=20261208-header-80"></script>
     </body>
 </html>
