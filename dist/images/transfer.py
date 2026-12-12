@@ -4,7 +4,7 @@ from PIL import Image, ImageOps
 
 image_dir = Path(__file__).resolve().parent
 
-for source in sorted(image_dir.iterdir()):
+for source in sorted(image_dir.rglob("*")):
     if source.suffix.lower() not in {".png", ".jpg", ".jpeg"}:
         continue
 
